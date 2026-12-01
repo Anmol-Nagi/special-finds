@@ -1,4 +1,4 @@
-var BRAND="Special Finds",PHONE="919999999999";
+var BRAND="Special Finds",PHONE="917678462823";
 var COL={Magazines:"#ffd500",Posters:"#00a3e0",Frames:"#e6007e",Stickers:"#9be564","Poster Sticking":"#ff9f43"};
 var CATS=Object.keys(COL);
 var P=[
@@ -25,7 +25,7 @@ function ol(n){return "order.html?p="+encodeURIComponent(n)}
 var pg=document.body.getAttribute("data-page");
 var NAV=[["index.html","Home","home"],["magazines.html","Magazines","magazines"],["shop.html","Shop","shop"],["gallery.html","Gallery","gallery"],["about.html","About","about"],["contact.html","Contact","contact"],["order.html","Order","order"]];
 document.getElementById("hd").innerHTML='<header><div class="wrap"><a class="logo" href="index.html">'+BRAND+'</a><nav aria-label="Main">'+NAV.map(function(n){return '<a href="'+n[0]+'"'+(n[2]===pg?' class="on"':'')+'>'+n[1]+'</a>'}).join("")+'</nav></div></header>';
-document.getElementById("ft").innerHTML='<footer><div class="wrap"><h3>'+BRAND+'</h3><p>WhatsApp: <a href="https://wa.me/'+PHONE+'">+91 99999 99999</a><br>Address: 12, Market Road, Your City<br>Hours: Mon–Sat, 10 am – 8 pm</p><p>© 2026 '+BRAND+'</p></div></footer><a class="btn wa fab" target="_blank" rel="noopener" href="'+wa("Hi "+BRAND+", I have a question.")+'">Chat on WhatsApp</a>';
+document.getElementById("ft").innerHTML='<footer><div class="wrap"><h3>'+BRAND+'</h3><p>WhatsApp: <a href="https://wa.me/'+PHONE+'">+91 76784 62823</a><br>Address: Delhi, India<br>Hours: Mon–Sat, 10 am – 8 pm</p><p>© 2026 '+BRAND+'</p></div></footer><a class="btn wa fab" target="_blank" rel="noopener" href="'+wa("Hi "+BRAND+", I have a question.")+'">Chat on WhatsApp</a>';
 if(pg==="shop"){
   var cat=q("cat")||"All";
   document.getElementById("tabs").innerHTML=["All"].concat(CATS).map(function(c){return '<a href="shop.html'+(c==="All"?'':'?cat='+encodeURIComponent(c))+'"'+(c===cat?' class="on"':'')+'>'+c+'</a>'}).join("");
@@ -44,3 +44,18 @@ if(pg==="gallery"){
 if(pg==="home"){
   document.getElementById("cats").innerHTML=CATS.map(function(c){return '<a class="card" href="shop.html?cat='+encodeURIComponent(c)+'"><img class="pi" src="'+CIMG[c]+'" alt="'+c+'" loading="lazy"><div class="b"><h3>'+c+'</h3><p>See all '+c.toLowerCase()+'</p></div></a>'}).join("");
 }
+(function(){
+  var hd=document.querySelector("header");
+  function sc(){if(hd)hd.classList.toggle("sc",window.scrollY>8)}
+  addEventListener("scroll",sc,{passive:true});sc();
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var h1=document.querySelector(".hero h1");
+  if(h1)h1.innerHTML=h1.textContent.split(" ").map(function(w,i){return '<span class="w" style="--i:'+i+'">'+w+'</span>'}).join(" ");
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1,rootMargin:"0px 0px -30px 0px"});
+  document.querySelectorAll(".hero p,.hero .cta,.fan,.card,.steps li,section h2,section .sub,.page h2,.page .sub,.tabs,.gal>*,.two>div,.note,table,form>*").forEach(function(el){
+    var i=Array.prototype.indexOf.call(el.parentNode.children,el);
+    el.style.setProperty("--d",Math.min(i,8)*80+"ms");
+    el.classList.add("rv");io.observe(el);
+  });
+})();

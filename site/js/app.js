@@ -1,35 +1,40 @@
 var BRAND="Inkwell Prints",PHONE="919999999999";
-var COL={Posters:"#00a3e0",Frames:"#e6007e",Magazines:"#ffd500",Stickers:"#9be564","Poster Sticking":"#ff9f43"};
+var COL={Magazines:"#ffd500",Posters:"#00a3e0",Frames:"#e6007e",Stickers:"#9be564","Poster Sticking":"#ff9f43"};
 var CATS=Object.keys(COL);
 var P=[
-["Posters","A3 Art Poster","Matte 170 gsm, sharp colour. Any design you send.","₹149"],
-["Posters","A2 Movie Style Poster","Large gloss print for rooms and shops.","₹299"],
-["Posters","Custom Poster Set (5)","Five posters in one size, one theme.","₹599"],
-["Frames","Classic Black Frame 8×10","Wood finish frame with glass front.","₹349"],
-["Frames","Wall Gallery Set (3)","Three matching frames in mixed sizes.","₹899"],
-["Frames","Poster Frame A3","Light frame sized to fit our A3 posters.","₹499"],
-["Magazines","College Magazine (40 pages)","Layout, printing and binding. Price for 50 copies.","₹4,500"],
-["Magazines","Event Brochure (8 pages)","Folded and stapled. Price for 100 copies.","₹1,800"],
-["Stickers","Die-Cut Stickers (25)","Waterproof vinyl cut to your shape.","₹249"],
-["Stickers","Sticker Sheet A4","Many small designs on one glossy sheet.","₹99"],
-["Stickers","Logo Stickers (100)","Round or square labels for your brand.","₹399"],
-["Poster Sticking","Wall Poster Sticking","Per poster, glue included. Bulk rates available.","₹10"],
-["Poster Sticking","Shop Window Branding","Vinyl or posters fitted on glass. Price per job.","₹1,200"]
+["Magazines","Magazine 8 Pages","Basic Collection. 25–30 photos.","₹300"],
+["Magazines","Magazine 10 Pages","Basic Collection. 30–35 photos.","₹400"],
+["Magazines","Magazine 12 Pages","Most Loved Collection. 30–40 photos.","₹450"],
+["Magazines","Magazine 16 Pages","Most Loved Collection. 45–50 photos.","₹599"],
+["Magazines","Magazine 20 Pages","Premium Story Collection. 55–60 photos.","₹699"],
+["Magazines","Magazine 24 Pages","Premium Story Collection. 65–70 photos.","₹750"],
+["Magazines","Magazine 28 Pages","Premium Story Collection. 70–80 photos.","₹799"],
+["Posters","Aesthetic Poster A3","Aesthetic poster, A3 size. Pick a template or send your own.","₹50"],
+["Frames","Photo Frame A4","Photo frame, A4 size.","₹350"],
+["Frames","Photo Frame A3","Photo frame, A3 size.","₹500"],
+["Stickers","Custom Stickers","Made to order. Send your design and size.","Price on request"],
+["Poster Sticking","Poster Sticking Service","Per poster or per job.","Price on request"]
 ];
+/* Poster template photos: add file names from images/posters/ here, e.g. "images/posters/p1.jpg" */
+var TEMPLATES=[];
 function q(k){return new URLSearchParams(location.search).get(k)}
 function wa(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)}
+function ol(n){return "order.html?p="+encodeURIComponent(n)}
 var pg=document.body.getAttribute("data-page");
-var NAV=[["index.html","Home","home"],["shop.html","Shop","shop"],["gallery.html","Gallery","gallery"],["about.html","About","about"],["contact.html","Contact","contact"],["order.html","Order","order"]];
+var NAV=[["index.html","Home","home"],["magazines.html","Magazines","magazines"],["shop.html","Shop","shop"],["gallery.html","Gallery","gallery"],["about.html","About","about"],["contact.html","Contact","contact"],["order.html","Order","order"]];
 document.getElementById("hd").innerHTML='<header><div class="wrap"><a class="logo" href="index.html">'+BRAND+'</a><nav aria-label="Main">'+NAV.map(function(n){return '<a href="'+n[0]+'"'+(n[2]===pg?' class="on"':'')+'>'+n[1]+'</a>'}).join("")+'</nav></div></header>';
 document.getElementById("ft").innerHTML='<footer><div class="wrap"><h3>'+BRAND+'</h3><p>WhatsApp: <a href="https://wa.me/'+PHONE+'">+91 99999 99999</a><br>Address: 12, Market Road, Your City<br>Hours: Mon–Sat, 10 am – 8 pm</p><p>© 2026 '+BRAND+'</p></div></footer><a class="btn wa fab" target="_blank" rel="noopener" href="'+wa("Hi "+BRAND+", I have a question.")+'">Chat on WhatsApp</a>';
 if(pg==="shop"){
   var cat=q("cat")||"All";
   document.getElementById("tabs").innerHTML=["All"].concat(CATS).map(function(c){return '<a href="shop.html'+(c==="All"?'':'?cat='+encodeURIComponent(c))+'"'+(c===cat?' class="on"':'')+'>'+c+'</a>'}).join("");
-  document.getElementById("grid").innerHTML=P.map(function(p,i){return cat==="All"||p[0]===cat?'<div class="card"><div class="ph" style="background:'+COL[p[0]]+'">'+p[0]+'</div><div class="b"><h3>'+p[1]+'</h3><p>'+p[2]+'</p><div class="price">From '+p[3]+'</div><a class="btn" href="order.html?p='+i+'">Order this</a></div></div>':''}).join("");
+  document.getElementById("grid").innerHTML=P.map(function(p){return cat==="All"||p[0]===cat?'<div class="card"><div class="ph" style="background:'+COL[p[0]]+'">'+p[0]+'</div><div class="b"><h3>'+p[1]+'</h3><p>'+p[2]+'</p><div class="price">'+p[3]+'</div><a class="btn" href="'+ol(p[1])+'">Order this</a></div></div>':''}).join("");
+  if(TEMPLATES.length&&(cat==="All"||cat==="Posters")){
+    document.getElementById("tpl").innerHTML='<h2 style="margin-top:48px">Poster templates</h2><p class="sub">Pick a template and mention its number in your order.</p><div class="gal">'+TEMPLATES.map(function(t,i){return '<figure style="margin:0"><img src="'+t+'" alt="Poster template '+(i+1)+'" loading="lazy" style="width:100%;border-radius:10px;display:block"><figcaption>Template '+(i+1)+'</figcaption></figure>'}).join("")+'</div>';
+  }
 }
 if(pg==="order"){
-  var s=document.getElementById("prod"),pi=q("p");
-  s.innerHTML=P.map(function(p,i){return '<option value="'+p[1]+'"'+(String(i)===pi?' selected':'')+'>'+p[1]+' (from '+p[3]+')</option>'}).join("");
+  var s=document.getElementById("prod"),pn=q("p");
+  s.innerHTML=P.map(function(p){return '<option value="'+p[1]+'"'+(p[1]===pn?' selected':'')+'>'+p[1]+' – '+p[3]+'</option>'}).join("");
 }
 if(pg==="gallery"){
   document.getElementById("gal").innerHTML=Array.from({length:12},function(_,i){return '<div style="background:'+COL[CATS[i%5]]+'">Photo '+(i+1)+'</div>'}).join("");

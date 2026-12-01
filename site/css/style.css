@@ -45,7 +45,7 @@ input,select,textarea{font:400 16px Figtree,sans-serif;padding:11px 12px;border:
 footer{padding:40px 0 100px;border-top:1px solid var(--line);color:var(--mut)}
 footer h3{color:var(--fg);font-size:24px;margin-bottom:8px}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;border-radius:99px;padding:14px 20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.reg{max-width:220px;order:-1;justify-self:start}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.reg,.fan{max-width:240px;order:-1;justify-self:start}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 table{width:100%;border-collapse:collapse;margin:0 0 8px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
@@ -54,3 +54,5 @@ th{font-size:14px;color:var(--mut)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
 .two h3{font-size:22px;margin-bottom:8px}.two ul{margin:0;padding-left:20px;color:var(--mut)}
 .note{background:var(--card);border-left:4px solid var(--m);padding:14px 16px;border-radius:8px;margin-top:24px}
+.pi{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--card)}
+.fan{position:relative;aspect-ratio:1;max-width:360px;width:100%;justify-self:center}.fan img{position:absolute;width:52%;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.3)}.fan img:nth-child(1){left:0;top:12%;transform:rotate(-8deg)}.fan img:nth-child(2){left:24%;top:0;transform:rotate(3deg);z-index:1}.fan img:nth-child(3){right:0;top:20%;transform:rotate(9deg)}

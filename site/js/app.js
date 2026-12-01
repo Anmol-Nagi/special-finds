@@ -1,4 +1,4 @@
-var BRAND="Inkwell Prints",PHONE="919999999999";
+var BRAND="Special Finds",PHONE="919999999999";
 var COL={Magazines:"#ffd500",Posters:"#00a3e0",Frames:"#e6007e",Stickers:"#9be564","Poster Sticking":"#ff9f43"};
 var CATS=Object.keys(COL);
 var P=[
